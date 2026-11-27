@@ -135,6 +135,6 @@ Cada serviço também tem a sua página direta:
 
 <div align="center">
 
-Feito por [Henrique](https://github.com/1Dzk) · Projeto Integrador III
+Feito por [Henrique](https://github.com/1Dzk), Felipe e Gabriel · Desenvolvimento de Sistemas Distribuídos.
 
 </div>
