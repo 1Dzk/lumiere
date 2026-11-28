@@ -2,9 +2,11 @@ package com.senai.lumiere.favoritos.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.Instant;
 import java.util.LinkedHashMap;
@@ -20,6 +22,18 @@ public class GlobalExceptionHandler {
                 erros.put(erro.getField(), erro.getDefaultMessage()));
 
         return construir(HttpStatus.BAD_REQUEST, "Dados inválidos", erros);
+    }
+
+    // JSON malformado ou valor que não converte pro tipo do campo (ex.: tipo diferente de FILME/SERIE)
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErroResponse> handleCorpoInvalido(HttpMessageNotReadableException ex) {
+        return construir(HttpStatus.BAD_REQUEST, "Corpo da requisição inválido", null);
+    }
+
+    // ex.: DELETE /favoritos/abc
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErroResponse> handleParametroInvalido(MethodArgumentTypeMismatchException ex) {
+        return construir(HttpStatus.BAD_REQUEST, "Parâmetro inválido: " + ex.getName(), null);
     }
 
     @ExceptionHandler(ItemDuplicadoException.class)
