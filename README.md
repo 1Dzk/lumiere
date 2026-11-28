@@ -23,7 +23,7 @@ e avisa quando aquele filme que você quer ver chegar na sua plataforma.
 
 Os dados de filmes e séries vêm do [TMDB](https://www.themoviedb.org/).
 
-> 🎨 O site que usa este backend está em **[lumiere-web](https://github.com/1Dzk/lumiere-web)**.
+> 🎨 O site fica num repositório separado, o **[lumiere-web](https://github.com/1Dzk/lumiere-web)**, e sobe junto com o backend pelo Docker Compose.
 
 ---
 
@@ -38,6 +38,7 @@ O Lumiere é feito de pequenos serviços, cada um cuidando de uma coisa:
 | 🎞️ **Catálogo** | Busca de filmes e séries e onde assistir |
 | ❤️ **Favoritos** | Favoritos, desejos e streamings seguidos de cada pessoa |
 | 🔔 **Notificações** | Confere periodicamente se algum título desejado ficou disponível |
+| 🎨 **Web** | O site, feito em React, que conversa com o backend pelo gateway |
 
 ---
 
@@ -48,20 +49,31 @@ O Lumiere é feito de pequenos serviços, cada um cuidando de uma coisa:
 1. [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado e aberto
 2. Uma chave gratuita do TMDB — crie sua conta em [themoviedb.org](https://www.themoviedb.org/signup) e copie o *API Read Access Token* em **Configurações → API**
 
-**Passo 1.** Crie um arquivo chamado `.env` na pasta do projeto:
+**Passo 1.** Baixe o projeto e, dentro dele, o site:
+
+```powershell
+git clone https://github.com/1Dzk/lumiere.git
+cd lumiere
+git clone https://github.com/1Dzk/lumiere-web.git
+```
+
+**Passo 2.** Crie um arquivo chamado `.env` na pasta do projeto:
 
 ```
 JWT_SECRET=escolha-uma-frase-secreta-com-32-caracteres-ou-mais
 TMDB_API_TOKEN=cole-aqui-o-seu-token-do-tmdb
 ```
 
-**Passo 2.** Suba tudo com um comando:
+**Passo 3.** Suba tudo com um comando:
 
 ```powershell
 docker compose up -d --build
 ```
 
-**Pronto!** 🎉 O sistema fica disponível em **http://localhost:8080**.
+**Pronto!** 🎉
+
+- 🎨 O site fica em **http://localhost:3000**
+- 🚪 A API (gateway) fica em **http://localhost:8080**
 
 Para desligar: `docker compose down`
 
@@ -119,7 +131,9 @@ Cada serviço também tem a sua página direta:
 - Cada serviço é um projeto Spring Boot independente, com seu próprio banco PostgreSQL quando precisa de um
 - Rodar os testes de um serviço: `.\mvnw.cmd test` dentro da pasta dele
 - Rodar um serviço sem Docker: `./mvnw spring-boot:run` (precisa do Postgres e das variáveis de ambiente configuradas)
-- Todos os serviços expõem `/actuator/health`
+- Todos os serviços expõem `/actuator/health`, e o Docker Compose só sobe cada peça depois que as dependências dela estão saudáveis (o site espera o gateway)
+- Rodar o site sem Docker: `npm ci` e `npm run dev` dentro de `lumiere-web/` (abre em http://localhost:5173 e usa o gateway em `localhost:8080`)
+- O endereço da API que o site usa vem de `VITE_API_BASE_URL` (padrão `http://localhost:8080`). Ele é gravado no site na hora do build, então, se mudar no `.env`, rode `docker compose up -d --build web`
 
 </details>
 
