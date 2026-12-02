@@ -1,0 +1,50 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem 1rem 2rem;
+}
+
+.arrowButton,
+.pageButton {
+  display: flex;
+  height: 2.2rem;
+  min-width: 2.2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0 0.6rem;
+}
+
+.arrowButton svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.arrowButton:hover:not(:disabled),
+.pageButton:hover:not(.pageButtonActive) {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
+}
+
+.arrowButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pageButtonActive {
+  border-color: transparent;
+  color: var(--color-accent-ink);
+  background: linear-gradient(180deg, var(--color-accent-strong), var(--color-accent));
+}
+
+.ellipsis {
+  padding: 0 0.3rem;
+  color: var(--color-text-faint);
+}

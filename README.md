@@ -23,7 +23,7 @@ e avisa quando aquele filme que você quer ver chegar na sua plataforma.
 
 Os dados de filmes e séries vêm do [TMDB](https://www.themoviedb.org/).
 
-> 🎨 O site fica num repositório separado, o **[lumiere-web](https://github.com/1Dzk/lumiere-web)**, e sobe junto com o backend pelo Docker Compose.
+> 🎨 O site fica na pasta **`lumiere-web/`** e sobe junto com o backend pelo Docker Compose.
 
 ---
 
@@ -49,12 +49,11 @@ O Lumiere é feito de pequenos serviços, cada um cuidando de uma coisa:
 1. [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado e aberto
 2. Uma chave gratuita do TMDB — crie sua conta em [themoviedb.org](https://www.themoviedb.org/signup) e copie o *API Read Access Token* em **Configurações → API**
 
-**Passo 1.** Baixe o projeto e, dentro dele, o site:
+**Passo 1.** Baixe o projeto:
 
 ```powershell
 git clone https://github.com/1Dzk/lumiere.git
 cd lumiere
-git clone https://github.com/1Dzk/lumiere-web.git
 ```
 
 **Passo 2.** Crie um arquivo chamado `.env` na pasta do projeto:

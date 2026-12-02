@@ -1,0 +1,45 @@
+.title {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 1.5rem 1rem 0;
+  font-size: 1.4rem;
+  color: var(--color-text);
+}
+
+@media (min-width: 640px) {
+  .title {
+    padding: 1.5rem 2rem 0;
+  }
+}
+
+.subtitle {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  margin-top: 0.3rem;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-faint);
+}
+
+@media (min-width: 640px) {
+  .subtitle {
+    padding: 0 2rem;
+  }
+}
+
+.page {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .page {
+    padding: 1.5rem 2rem 2.5rem;
+  }
+}
+
+.hint {
+  margin-top: 2rem;
+  color: var(--color-text-dim);
+}

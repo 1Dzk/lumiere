@@ -1,0 +1,247 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(14, 19, 34, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  background-image: linear-gradient(90deg, transparent, var(--color-accent-dim), transparent);
+  background-size: 100% 1px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}
+
+.headerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .headerInner {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .headerInner {
+    display: grid;
+    grid-template-columns: 1fr minmax(320px, 520px) 1fr;
+    align-items: center;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-strong);
+}
+
+.logoGlow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.8rem;
+  width: 1.8rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(239, 226, 184, 0.45), transparent 70%);
+}
+
+.logoIcon {
+  height: 1.3rem;
+  width: 1.3rem;
+  color: var(--color-accent-strong);
+  filter: drop-shadow(0 0 6px rgba(217, 198, 143, 0.55));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .brand {
+    justify-self: start;
+  }
+}
+
+.searchForm {
+  order: 3;
+  position: relative;
+  display: flex;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .searchForm {
+    order: 0;
+    width: auto;
+    flex: 1;
+    max-width: 26rem;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .searchForm {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    justify-self: stretch;
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1rem;
+  width: 1rem;
+  color: var(--color-text-faint);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  padding: 0.6rem 0.9rem 0.6rem 2.3rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-faint);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.searchButton {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-accent-ink);
+  background: linear-gradient(180deg, var(--color-accent-strong), var(--color-accent));
+}
+
+.searchButton:hover {
+  filter: brightness(1.08);
+}
+
+.userArea {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .userArea {
+    margin-left: 0;
+    justify-self: end;
+  }
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.avatar {
+  display: flex;
+  height: 2.1rem;
+  width: 2.1rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border-strong);
+  overflow: hidden;
+}
+
+.avatarIcon {
+  height: 1.3rem;
+  width: 1.3rem;
+  color: var(--color-text-dim);
+}
+
+.greeting {
+  display: none;
+  font-size: 0.875rem;
+  color: var(--color-text-dim);
+}
+
+@media (min-width: 640px) {
+  .greeting {
+    display: inline;
+  }
+}
+
+.ghostButton {
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.9rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.ghostButton:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.primaryButton {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-accent-ink);
+  background: linear-gradient(180deg, var(--color-accent-strong), var(--color-accent));
+}
+
+.primaryButton:hover {
+  filter: brightness(1.08);
+}
+
+.menuButton {
+  display: flex;
+  height: 2.2rem;
+  width: 2.2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.menuButton:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.menuIcon {
+  height: 1.1rem;
+  width: 1.1rem;
+}

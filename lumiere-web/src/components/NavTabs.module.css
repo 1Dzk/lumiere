@@ -1,0 +1,136 @@
+/* Sidebar em formato de gaveta: abre pelo botão hambúrguer do header */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(6, 9, 20, 0.6);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.overlayAberto {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--sidebar-w), 85vw);
+  background-color: var(--color-bg-soft);
+  background-image: radial-gradient(18rem 14rem at 0% 0%, rgba(139, 127, 214, 0.14), transparent 70%);
+  border-right: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.28s ease, visibility 0.28s;
+}
+
+.sidebarAberta {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-strong);
+}
+
+.logoIcon {
+  height: 1.3rem;
+  width: 1.3rem;
+  filter: drop-shadow(0 0 6px rgba(217, 198, 143, 0.5));
+}
+
+.fechar {
+  display: flex;
+  height: 2.2rem;
+  width: 2.2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.fechar:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.fecharIcon {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 0.9rem;
+  overflow-y: auto;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-dim);
+  border: 1px solid transparent;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.tabIcon {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+.tab:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--color-text);
+}
+
+.tabActive,
+.tabActive:hover {
+  background: linear-gradient(180deg, var(--color-accent-strong), var(--color-accent));
+  color: var(--color-accent-ink);
+}
+
+.rodape {
+  margin-top: auto;
+  padding: 1rem 1.2rem 1.25rem;
+  font-size: 0.75rem;
+  color: var(--color-text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .sidebar {
+    transition: none;
+  }
+}

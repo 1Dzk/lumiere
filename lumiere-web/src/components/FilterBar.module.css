@@ -1,0 +1,75 @@
+.bar {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .bar {
+    padding: 0 2rem;
+  }
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.labelIcon {
+  height: 0.9rem;
+  width: 0.9rem;
+}
+
+.selectWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.select {
+  appearance: none;
+  border: 1px solid var(--color-border);
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  padding: 0.45rem 2rem 0.45rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.selectChevron {
+  position: absolute;
+  right: 0.7rem;
+  height: 0.85rem;
+  width: 0.85rem;
+  color: var(--color-text-faint);
+  pointer-events: none;
+}
+
+.clearButton {
+  border: none;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.clearButton:hover {
+  text-decoration: underline;
+}

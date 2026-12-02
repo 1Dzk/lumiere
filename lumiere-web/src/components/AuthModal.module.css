@@ -1,0 +1,209 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(4, 5, 10, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.card {
+  width: 100%;
+  max-width: 25rem;
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem 1.75rem;
+  background-color: var(--color-surface);
+  background-image: radial-gradient(22rem 14rem at 50% -20%, rgba(217, 198, 143, 0.16), transparent 70%);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.closeButton {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-dim);
+}
+
+.closeButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+}
+
+.closeIcon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+  text-align: center;
+}
+
+.brandGlow {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(239, 226, 184, 0.5), transparent 70%);
+}
+
+.brandIcon {
+  height: 1.9rem;
+  width: 1.9rem;
+  color: var(--color-accent-strong);
+  filter: drop-shadow(0 0 8px rgba(217, 198, 143, 0.5));
+}
+
+.brandTitle {
+  font-size: 1.2rem;
+  color: var(--color-text);
+}
+
+.brandSubtitle {
+  font-size: 0.8rem;
+  color: var(--color-text-faint);
+}
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+}
+
+.indicator {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  height: calc(100% - 0.5rem);
+  width: calc(50% - 0.25rem);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-accent-strong), var(--color-accent));
+  transition: transform 0.25s ease;
+}
+
+.indicatorRight {
+  transform: translateX(100%);
+}
+
+.tabButton {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.5rem 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-dim);
+  transition: color 0.2s;
+}
+
+.tabButtonActive {
+  color: var(--color-accent-ink);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-dim);
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.85rem;
+  height: 1rem;
+  width: 1rem;
+  color: var(--color-text-faint);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem 0.65rem 2.4rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.errorBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-danger);
+  background-color: rgba(224, 122, 134, 0.1);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.8rem;
+  color: #ffb3b8;
+}
+
+.submitButton {
+  margin-top: 0.3rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-accent-ink);
+  background: linear-gradient(180deg, var(--color-accent-strong), var(--color-accent));
+  transition: filter 0.15s;
+}
+
+.submitButton:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

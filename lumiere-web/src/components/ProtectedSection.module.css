@@ -1,0 +1,47 @@
+.wrapper {
+  display: flex;
+  max-width: 24rem;
+  margin: 2rem auto 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--color-border-strong);
+}
+
+.iconWrap {
+  display: flex;
+  height: 3.5rem;
+  width: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(239, 226, 184, 0.35), transparent 70%);
+}
+
+.icon {
+  height: 1.7rem;
+  width: 1.7rem;
+  color: var(--color-accent-strong);
+}
+
+.message {
+  color: var(--color-text-dim);
+  font-size: 0.9rem;
+}
+
+.button {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1.3rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-accent-ink);
+  background: linear-gradient(180deg, var(--color-accent-strong), var(--color-accent));
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
